@@ -70,30 +70,22 @@ const Home = () => {
       {/* Features Section */}
       <section className="py-20 px-4 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {features.map((feature, index) => {
               const Icon = feature.icon;
               return (
                 <Card
                   key={index}
-                  className="border-0 shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] cursor-pointer animate-in fade-in slide-in-from-bottom"
+                  className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 cursor-pointer animate-in fade-in slide-in-from-bottom"
                   style={{ animationDelay: `${index * 150}ms` }}
                   onClick={() => navigate('/providers')}
                 >
-                  <CardHeader>
-                    <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${feature.gradient} flex items-center justify-center mb-4 shadow-lg`}>
-                      <Icon className="w-7 h-7 text-white" />
+                  <CardContent className="p-4 text-center">
+                    <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${feature.gradient} flex items-center justify-center mx-auto mb-3 shadow-md`}>
+                      <Icon className="w-6 h-6 text-white" />
                     </div>
-                    <CardTitle className="text-2xl">{feature.title}</CardTitle>
-                    <CardDescription className="text-base">{feature.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <Button
-                      variant="ghost"
-                      className="text-blue-600 hover:text-cyan-500 font-medium transition-colors duration-200"
-                    >
-                      Learn More →
-                    </Button>
+                    <h3 className="font-bold text-lg mb-2">{feature.title}</h3>
+                    <p className="text-sm text-slate-600 dark:text-slate-400">{feature.description}</p>
                   </CardContent>
                 </Card>
               );
