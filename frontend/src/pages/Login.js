@@ -6,18 +6,15 @@ import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { toast } from '../hooks/use-toast';
 
 const Login = () => {
   const { t } = useLanguage();
   const navigate = useNavigate();
-  const [passwordData, setPasswordData] = useState({ emailOrPhone: '', password: '' });
-  const [otpData, setOtpData] = useState({ emailOrPhone: '', otp: '' });
+  const [formData, setFormData] = useState({ email: '', password: '' });
   const [showForgotPassword, setShowForgotPassword] = useState(false);
-  const [otpSent, setOtpSent] = useState(false);
 
-  const handlePasswordLogin = (e) => {
+  const handleLogin = (e) => {
     e.preventDefault();
     // Mock login
     const stored = localStorage.getItem('user');
@@ -37,31 +34,20 @@ const Login = () => {
     }
   };
 
-  const handleSendOTP = () => {
-    if (otpData.emailOrPhone) {
-      setOtpSent(true);
-      toast({
-        title: "OTP Sent",
-        description: `Code sent to ${otpData.emailOrPhone}`,
-      });
-    }
-  };
-
-  const handleOTPLogin = (e) => {
-    e.preventDefault();
-    if (otpData.otp === '123456') {
-      toast({
-        title: "Welcome back!",
-        description: "Login successful",
-      });
-      setTimeout(() => navigate('/'), 500);
-    } else {
-      toast({
-        title: "Error",
-        description: "Invalid OTP",
-        variant: "destructive"
-      });
-    }
+  const handleGoogleLogin = () => {
+    // Mock Google login
+    const googleUser = {
+      fullName: 'Google User',
+      emailOrPhone: 'googleuser@gmail.com',
+      provider: 'google'
+    };
+    localStorage.setItem('user', JSON.stringify(googleUser));
+    localStorage.setItem('isVerified', 'true');
+    toast({
+      title: "Welcome back!",
+      description: "Logged in with Google",
+    });
+    setTimeout(() => navigate('/'), 500);
   };
 
   return (
