@@ -45,10 +45,26 @@ const Signup = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Mock signup
+    // Mock signup - store user and navigate to OTP
     localStorage.setItem('user', JSON.stringify(formData));
     toast({
       title: "Account created!",
+      description: "Please verify your account with OTP",
+    });
+    setTimeout(() => navigate('/verify-otp', { state: { contact: formData.emailOrPhone } }), 500);
+  };
+
+  const handleGoogleSignup = () => {
+    // Mock Google signup
+    const googleUser = {
+      fullName: 'Google User',
+      emailOrPhone: 'googleuser@gmail.com',
+      provider: 'google'
+    };
+    localStorage.setItem('user', JSON.stringify(googleUser));
+    localStorage.setItem('isVerified', 'true');
+    toast({
+      title: "Signed up with Google!",
       description: "Welcome to ServiceHub",
     });
     setTimeout(() => navigate('/geolocation'), 500);
