@@ -66,23 +66,39 @@ const Navbar = () => {
                 {t('listSearch')}
               </Button>
             </Link>
-            <Link to="/login">
-              <Button
-                variant="ghost"
-                className={`transition-all duration-200 ${
-                  isActive('/login') ? 'bg-slate-100 dark:bg-slate-800' : ''
-                } hover:scale-105`}
-              >
-                {t('login')}
-              </Button>
-            </Link>
-            <Link to="/signup">
-              <Button
-                className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white transition-all duration-200 hover:scale-105"
-              >
-                {t('signup')}
-              </Button>
-            </Link>
+            {isLoggedIn ? (
+              <Link to="/profile">
+                <Button
+                  variant="ghost"
+                  className={`transition-all duration-200 ${
+                    isActive('/profile') ? 'bg-slate-100 dark:bg-slate-800' : ''
+                  } hover:scale-105`}
+                >
+                  <User className="w-4 h-4 mr-2" />
+                  Profile
+                </Button>
+              </Link>
+            ) : (
+              <>
+                <Link to="/login">
+                  <Button
+                    variant="ghost"
+                    className={`transition-all duration-200 ${
+                      isActive('/login') ? 'bg-slate-100 dark:bg-slate-800' : ''
+                    } hover:scale-105`}
+                  >
+                    {t('login')}
+                  </Button>
+                </Link>
+                <Link to="/signup">
+                  <Button
+                    className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white transition-all duration-200 hover:scale-105"
+                  >
+                    {t('signup')}
+                  </Button>
+                </Link>
+              </>
+            )}
           </div>
 
           {/* Theme & Language Controls */}
