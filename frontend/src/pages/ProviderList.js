@@ -18,6 +18,7 @@ import { toast } from '../hooks/use-toast';
 
 const ProviderList = () => {
   const { t } = useLanguage();
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [providers, setProviders] = useState([]);
   const [filteredProviders, setFilteredProviders] = useState([]);
