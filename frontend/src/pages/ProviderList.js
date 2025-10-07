@@ -169,13 +169,14 @@ const ProviderList = () => {
                 {/* Action Buttons */}
                 <div className="flex gap-2">
                   <Button
+                    onClick={() => navigate(`/provider/${provider.id}`)}
                     variant="outline"
                     className="flex-1 transition-all duration-200 hover:scale-105"
                   >
                     {t('viewProfile')}
                   </Button>
                   <Button
-                    onClick={() => handleBookNow(provider)}
+                    onClick={() => navigate(`/book/${provider.id}`)}
                     disabled={!provider.available}
                     className="flex-1 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white transition-all duration-200 hover:scale-105"
                   >
